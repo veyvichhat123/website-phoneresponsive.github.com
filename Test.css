@@ -1,0 +1,388 @@
+html
+{
+    scroll-behavior: smooth;
+}
+/* GENERAL */
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+}
+
+/* NAVBAR */
+.navbar {
+    display: flex;
+    align-items: center;
+    background: #004080;
+    color: white;
+    padding: 10px;
+    position: relative;
+}
+
+.menu-toggle {
+    font-size: 28px;
+    background: none;
+    color: white;
+    border: none;
+    cursor: pointer;
+    margin-right: 10px;
+}
+
+/* LOGO + TEXT */
+.logo-area {
+    display: flex;
+    align-items: center;
+}
+
+.text-area {
+    margin-left: 10px;
+}
+
+/* SIDEBAR (MOBILE) */
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: -260px;
+    width: 260px;
+    height: 100%;
+    background: white;
+    padding: 20px 0;
+    overflow-y: auto;
+    transition: 0.4s;
+    z-index: 2000;
+}
+
+.sidebar.show {
+    left: 0;
+}
+
+.sidebar ul {
+    list-style: none;
+    padding: 0;
+}
+
+.sidebar a {
+    display: block;
+    padding: 12px 20px;
+    font-size: 18px;
+    text-decoration: none;
+    color: black;
+}
+
+/* MOBILE SUBMENU FIX */
+.sidebar .submenu-horizontal {
+    display: none;
+    background: #f0f0f0;
+    padding-left: 25px;
+}
+
+.sidebar li.active > .submenu-horizontal {
+    display: block;
+}
+
+/* DESKTOP MENU */
+.horizontal-menu {
+    display: flex;
+    margin-left: auto;
+}
+
+.horizontal-menu ul {
+    display: flex;
+    list-style: none;
+}
+
+.horizontal-menu a {
+    padding: 10px 20px;
+    color: white;
+    text-decoration: none;
+}
+
+.main-content {
+    margin-left: 0;
+    padding-top: 50px;
+}
+
+/* Desktop Styles */
+@media (min-width: 769px) {
+    .overlay, .sidebar, .menu-toggle {
+        display: none !important;
+    }
+    .horizontal-menu {
+        display: block;
+    }
+    .navbar {
+        justify-content: space-between;
+        padding-top: 15px;
+        padding-bottom: 15px;
+    }
+    .main-content {
+        padding-top: 80px;
+    }
+}
+
+.Text-News {
+    text-align: center;
+}
+
+.News {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.News-Box {
+    background: rgb(255, 255, 255);
+    border: 1px solid rgb(0, 0, 0);
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    width: 100%;
+    max-width: 250px;
+    text-align: center;
+    padding: 15px;
+    display: flex;
+    flex-direction: column;     
+    align-items: center;
+    transition: transform 0.3s ease;
+    font-family: 'Battambang', cursive;
+}
+
+.News-Box:hover {
+    transform: translateY(-5px);
+}
+
+.News-Box img {
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+    object-fit: cover;
+    margin-bottom: 15px;
+}
+
+.Text-Loacation {
+    text-align: center;
+    padding-top: 20px;
+    font-size: 25px;
+    color: #003c91;
+}
+
+.Location {
+    width: 100%;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    display: flex;
+}
+
+.Location iframe {
+    width: 100%;
+    height: 500px;
+}
+
+.footer {
+    background-color: navy;
+    color: white;
+    padding: 40px 20px;
+    font-family: "Segoe UI", sans-serif;
+}
+
+.footer-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-around;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.footer-column {
+    flex: 1;
+    min-width: 200px;
+    margin-bottom: 20px;
+}
+
+.footer-column h3 {
+    color: goldenrod;
+    font-size: 18px;
+    margin-bottom: 15px;
+}
+
+.footer-column ul {
+    list-style: none;
+    padding: 0;
+}
+
+.footer-column li a {
+    color: #ccc;
+    text-decoration: none;
+    font-size: 14px;
+    line-height: 1.8;
+    transition: color 0.3s ease;
+}
+
+.footer-column li a:hover {
+    color: goldenrod;
+}
+
+.social-icons {
+    margin-top: 15px;
+}
+
+.social-icons img {
+    width: 30px;
+    height: 30px;
+    margin-right: 10px;
+    width: 35px;
+    height: 35px;
+    border-radius: 30%;
+    background: #fff;
+    padding: 5px;
+    transition: transform 0.3s;
+}
+
+.social-icons img:hover {
+    transform: scale(1.1);
+}
+/* --- FIX DESKTOP HOVER MENU --- */
+
+.horizontal-menu {
+    position: relative;
+    z-index: 999; /* always above content */
+}
+
+.horizontal-menu ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+}
+
+.horizontal-menu ul li {
+    position: relative;
+}
+
+.horizontal-menu ul li a {
+    padding: 12px 18px;
+    display: block;
+    cursor: pointer;
+}
+
+/* --- SUBMENU --- */
+.submenu-horizontal {
+    position: absolute;
+    top: 100%;      /* Put menu directly under its parent */
+    left: 0;
+    background: white;
+    padding: 10px 0;
+    list-style: none;
+    width: 250px;
+    opacity: 0;
+    visibility: hidden;
+    transition: 0.2s;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+    z-index: 9999;
+}
+
+/* Items inside submenu */
+.submenu-horizontal li a {
+    padding: 10px 15px;
+    display: block;
+    white-space: nowrap;
+}
+
+.horizontal-menu ul li:hover > .submenu-horizontal {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* --- FIX MOBILE SIDEBAR --- */
+
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: -260px;
+    width: 250px;
+    height: 100%;
+    background: white;
+    box-shadow: 3px 0 10px rgba(0,0,0,0.3);
+    padding: 20px;
+    transition: 0.3s;
+    z-index: 99999;
+    overflow-y: auto;
+}
+
+.sidebar.show {
+    left: 0;
+}
+
+.sidebar ul {
+    list-style: none;
+    padding: 0;
+}
+
+.sidebar .submenu-horizontal {
+    display: none;
+    position: static;
+    width: 100%;
+    box-shadow: none;
+}
+.sidebar
+{
+    .Image{
+        display: flex;
+    }
+}
+
+.sidebar li.active .submenu-horizontal {
+    display: block;
+}
+
+.slide-ba
+
+/* OVERLAY */
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.4);
+    display: none;
+    z-index: 9999;
+}
+
+/* DESKTOP SUBMENU */
+.desktop-sub {
+    position: absolute;
+    background: white;
+    color: black;
+    padding: 10px 0;
+    display: none;
+    min-width: 220px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+.horizontal-item:hover .desktop-sub {
+    display: block;
+}
+
+/* OVERLAY */
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.4);
+    display: none;
+    z-index: 1500;
+}
+
+.overlay.show {
+    display: block;
+}
+
+/* MOBILE ONLY */
+@media (max-width: 900px) {
+    .horizontal-menu {
+        display: none;
+    }
+}
